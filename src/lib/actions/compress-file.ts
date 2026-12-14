@@ -27,7 +27,7 @@ export const compressFileAction = createAction({
     { key: 'source', display: 'section', label: 'File', icon: 'file', props: ['source', 'input'] },
     { key: 'compression', display: 'section', label: 'Compression', icon: 'sliders', props: ['level', 'format'] },
     { key: 'resize', display: 'section', label: 'Resize', icon: 'blank', props: ['width', 'height', 'mode'] },
-    { key: 'result', display: 'section', label: 'Result', icon: 'send', props: ['wait_for_result', 'download_result'] },
+    { key: 'result', display: 'section', label: 'Result', icon: 'send', props: ['wait_for_result'] },
   ],
   props: {
     source: Property.StaticDropdown({
