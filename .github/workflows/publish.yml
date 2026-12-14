@@ -38,7 +38,9 @@ jobs:
 
       - name: Publish
         run: |
-          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          npm publish dist/*.tgz --provenance --access public
+          if [ -n "$NPM_TOKEN" ]; then
+            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          fi
+          npm publish ./dist/*.tgz --provenance --access public
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
