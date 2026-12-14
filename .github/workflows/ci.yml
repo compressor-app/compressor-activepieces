@@ -28,7 +28,7 @@ jobs:
       # The Activepieces checkout the piece is built in (see scripts/piece.sh).
       - uses: actions/cache@v4
         with:
-          path: .activepieces
+          path: ~/.cache/compressor-activepieces
           key: activepieces-${{ hashFiles('.activepieces-ref') }}
 
       - run: scripts/piece.sh lint

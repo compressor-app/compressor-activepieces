@@ -13,19 +13,22 @@
 #   scripts/piece.sh pack    bundle into dist/*.tgz, the file that is published
 #   scripts/piece.sh i18n    regenerate src/i18n/translation.json
 #
-# ACTIVEPIECES_DIR points at an existing checkout to use instead of .activepieces.
+# The checkout is kept in ~/.cache/compressor-activepieces, outside this
+# repository: inside it, the test runner would read this folder's tsconfig.json
+# as the one of the whole workspace. ACTIVEPIECES_DIR points at another checkout.
 # Needs git, Node.js and Bun (the version in the packageManager field of Activepieces).
 
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 ref="$(tr -d '[:space:]' < "$root/.activepieces-ref")"
-workspace="${ACTIVEPIECES_DIR:-$root/.activepieces}"
+workspace="${ACTIVEPIECES_DIR:-$HOME/.cache/compressor-activepieces/$ref}"
 name="@compressor-app/piece-compressor"
 folder="packages/pieces/community/compressor"
 command="${1:-}"
 
 if [ ! -d "$workspace/.git" ]; then
+  mkdir -p "$workspace"
   git init --quiet "$workspace"
   git -C "$workspace" remote add origin https://github.com/activepieces/activepieces.git
   git -C "$workspace" fetch --quiet --depth 1 origin "$ref"
