@@ -1,0 +1,44 @@
+name: Publish
+
+# Publishes the packed piece to npm with a provenance statement. Started by the
+# Release workflow for the tag it creates.
+#
+# npm authentication, one of:
+#   - Trusted publishing: on npmjs.com, add this repository and publish.yml as a
+#     trusted publisher of the package. No secret is needed.
+#   - A granular access token with publish rights, as the NPM_TOKEN secret.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - run: scripts/piece.sh lint
+      - run: scripts/piece.sh test
+      - run: scripts/piece.sh pack
+
+      - name: Publish
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm publish dist/*.tgz --provenance --access public
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,53 @@
+{
+  "name": "@compressor-app/piece-compressor",
+  "version": "0.1.0",
+  "description": "Activepieces piece for Compressor: compress, convert and resize images, video, audio and documents",
+  "license": "MIT",
+  "homepage": "https://compressor.app",
+  "keywords": [
+    "activepieces",
+    "activepieces-piece",
+    "compressor",
+    "compression",
+    "image",
+    "video",
+    "audio",
+    "pdf",
+    "optimize",
+    "convert"
+  ],
+  "author": {
+    "name": "Compressor",
+    "email": "support@compressor.app",
+    "url": "https://compressor.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/compressor-app/compressor-activepieces.git"
+  },
+  "bugs": {
+    "url": "https://github.com/compressor-app/compressor-activepieces/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && cp package.json dist/",
+    "bundle": "node ../../../../dist/packages/cli/src/index.js pieces bundle",
+    "lint": "eslint 'src/**/*.ts'",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@activepieces/core-piece-types": "workspace:*",
+    "@activepieces/core-utils": "workspace:*",
+    "@activepieces/pieces-common": "workspace:*",
+    "@activepieces/pieces-framework": "workspace:*",
+    "tslib": "2.6.2",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "vitest": "5.0.5"
+  }
+}
