@@ -1,6 +1,6 @@
 import { createTrigger, Property, StoreScope, TriggerStrategy } from '@activepieces/pieces-framework';
 import { compressorAuth } from '../auth';
-import { compressorClient } from '../common/client';
+import { compressorClient, Job } from '../common/client';
 import { compressorOptions } from '../common/options';
 
 export const jobFinishedTrigger = createTrigger({
@@ -71,10 +71,10 @@ export const jobFinishedTrigger = createTrigger({
       return [];
     }
 
-    const job = await compressorClient.getJob({ apiKey: context.auth.secret_text, id });
+    const job = await readJob({ apiKey: context.auth.secret_text, id });
     const wanted = context.propsValue.events;
 
-    if (!compressorClient.isFinished({ job }) || (wanted !== 'any' && wanted !== job.status)) {
+    if (!job || !compressorClient.isFinished({ job }) || (wanted !== 'any' && wanted !== job.status)) {
       return [];
     }
 
@@ -93,6 +93,14 @@ export const jobFinishedTrigger = createTrigger({
     return [compressorClient.flatten({ job })];
   },
 });
+
+async function readJob({ apiKey, id }: { apiKey: string; id: string }): Promise<Job | null> {
+  try {
+    return await compressorClient.getJob({ apiKey, id });
+  } catch {
+    return null;
+  }
+}
 
 const DELIVERIES_KEY = 'compressor_deliveries';
 

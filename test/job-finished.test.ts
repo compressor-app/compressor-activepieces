@@ -64,6 +64,12 @@ describe('job finished trigger', () => {
     expect(sendRequestMock).not.toHaveBeenCalled();
   });
 
+  test('ignores a job the API key cannot read', async () => {
+    sendRequestMock.mockRejectedValue(new Error('Not found'));
+
+    expect(await jobFinishedTrigger.run(buildContext({ body: { id: JOB_ID } }))).toEqual([]);
+  });
+
   test('keeps only the results that were asked for', async () => {
     jobIs('failed');
 
