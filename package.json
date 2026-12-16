@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Activepieces piece for Compressor: compress, convert and resize images, video, audio and documents",
   "license": "MIT",
-  "homepage": "https://compressor.app",
+  "homepage": "https://compressor.app/integrations/activepieces",
   "keywords": [
     "activepieces",
     "activepieces-piece",
